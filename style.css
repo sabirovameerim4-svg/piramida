@@ -1,0 +1,408 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background: #07080d;
+  color: #f8f8ff;
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+  background-image:
+    radial-gradient(
+      circle at 10% 20%,
+      rgba(255, 46, 99, 0.12),
+      transparent 15%
+    ),
+    radial-gradient(
+      circle at 80% 10%,
+      rgba(8, 217, 214, 0.12),
+      transparent 18%
+    ),
+    linear-gradient(180deg, #0b0b12 0%, #11121c 35%, #09090f 100%);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: linear-gradient(
+    45deg,
+    rgba(255, 255, 255, 0.02) 1px,
+    transparent 1px
+  );
+  background-size: 40px 40px;
+  pointer-events: none;
+  opacity: 0.35;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at top, rgba(255, 69, 120, 0.15), transparent 30%),
+    radial-gradient(
+      circle at bottom right,
+      rgba(4, 176, 255, 0.14),
+      transparent 30%
+    );
+  z-index: 0;
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 30px 60px;
+}
+
+.game-header {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.title {
+  display: inline-block;
+  font-size: clamp(2.8rem, 5vw, 5rem);
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: #ff3a7d;
+  text-shadow:
+    0 0 35px rgba(255, 58, 125, 0.55),
+    0 0 80px rgba(255, 58, 125, 0.18);
+  margin-bottom: 15px;
+}
+
+.subtitle {
+  color: #d7d7e5;
+  opacity: 0.88;
+  font-size: 1.05rem;
+  max-width: 760px;
+  margin: 0 auto;
+  line-height: 1.8;
+}
+
+.game-board {
+  display: grid;
+  grid-template-columns: 1.7fr 0.9fr;
+  gap: 24px;
+}
+
+.players-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 22px;
+  padding: 22px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 28px;
+  box-shadow:
+    inset 0 0 50px rgba(255, 255, 255, 0.02),
+    0 0 60px rgba(0, 0, 0, 0.35);
+}
+
+.player-card {
+  position: relative;
+  background: rgba(16, 16, 24, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+  border-radius: 24px;
+  padding: 26px 20px 28px;
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+  text-align: center;
+  overflow: hidden;
+}
+
+.player-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    transparent 35%,
+    rgba(255, 58, 125, 0.08) 100%
+  );
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.player-card:hover {
+  transform: translateY(-10px);
+  border-color: rgba(255, 58, 125, 0.4);
+  box-shadow: 0 28px 65px rgba(255, 58, 125, 0.18);
+}
+
+.avatar {
+  width: 92px;
+  height: 92px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ff3a7d, #08d9d6);
+  border: 3px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 0 22px rgba(255, 58, 125, 0.22);
+}
+
+.player-name {
+  font-size: 1.15rem;
+  letter-spacing: 0.04em;
+  margin-bottom: 8px;
+  color: #f1f1ff;
+}
+
+.player-votes {
+  font-size: 0.95rem;
+  color: #c9d4ff;
+  margin-bottom: 18px;
+}
+
+.vote-btn {
+  width: 100%;
+  padding: 14px 0;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #ff3a7d, #ff8657);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    filter 0.2s ease;
+  box-shadow: 0 12px 18px rgba(255, 58, 125, 0.25);
+}
+
+.vote-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+}
+
+.ranking-box {
+  background: rgba(7, 10, 19, 0.95);
+  border: 1px solid rgba(8, 217, 214, 0.15);
+  border-radius: 28px;
+  padding: 28px;
+  min-height: 340px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  box-shadow: 0 36px 80px rgba(0, 0, 0, 0.3);
+}
+
+.ranking-box h2 {
+  margin-bottom: 22px;
+  font-size: 1.4rem;
+  color: #08d9d6;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+#rankingList {
+  list-style: none;
+}
+
+#rankingList li {
+  padding: 16px 18px;
+  margin-bottom: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #e8e8ff;
+  transition: background 0.2s ease;
+}
+
+#rankingList li:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.reset-btn {
+  margin: 35px auto 0;
+  width: min(100%, 420px);
+  padding: 16px 0;
+  border: none;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #08d9d6, #00d5b8);
+  color: #06161a;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+  box-shadow: 0 16px 35px rgba(8, 217, 214, 0.18);
+}
+
+.reset-btn:hover {
+  transform: scale(1.02);
+}
+
+.game-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+  font-size: 0.95rem;
+  color: #cbd8ff;
+  letter-spacing: 0.02em;
+}
+
+.status-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #08d9d6;
+  box-shadow: 0 0 12px rgba(8, 217, 214, 0.55);
+}
+
+.pyramid-scene {
+  position: relative;
+  margin: 0 auto 30px;
+  max-width: 780px;
+  height: 240px;
+  pointer-events: none;
+}
+
+.pyramid-frame {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(255, 58, 125, 0.12), transparent 40%),
+    linear-gradient(0deg, rgba(8, 217, 214, 0.12), transparent 40%);
+  clip-path: polygon(50% 8%, 95% 88%, 5% 88%);
+  filter: blur(16px);
+  opacity: 0.85;
+}
+
+.pyramid-layer {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  border-style: solid;
+  border-color: transparent;
+}
+
+.layer-top {
+  top: 18px;
+  border-width: 0 92px 98px 92px;
+  border-bottom-color: rgba(255, 58, 125, 0.28);
+}
+
+.layer-middle {
+  top: 90px;
+  border-width: 0 132px 116px 132px;
+  border-bottom-color: rgba(8, 217, 214, 0.18);
+}
+
+.layer-base {
+  top: 170px;
+  border-width: 0 182px 72px 182px;
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+.pyramid-layer::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+  width: 8px;
+  height: 120px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), transparent);
+  opacity: 0.22;
+}
+
+.pyramid-banner {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 10px 22px;
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.85rem;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.24);
+  box-shadow: 0 0 32px rgba(255, 58, 125, 0.16);
+}
+
+.rank-tip {
+  margin-top: 20px;
+  padding: 14px 16px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  color: #cfd9f8;
+  font-size: 0.96rem;
+  line-height: 1.6;
+}
+
+.top-rank {
+  border-color: rgba(8, 217, 214, 0.5);
+  background: rgba(8, 217, 214, 0.08);
+}
+
+.rank-glow {
+  animation: glowPulse 0.6s ease;
+}
+
+@keyframes glowPulse {
+  0% {
+    box-shadow: 0 0 0 rgba(8, 217, 214, 0);
+  }
+  50% {
+    box-shadow: 0 0 35px rgba(8, 217, 214, 0.25);
+  }
+  100% {
+    box-shadow: 0 0 0 rgba(8, 217, 214, 0);
+  }
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.player-card:hover {
+  transform: translateY(-12px);
+  border-color: rgba(255, 58, 125, 0.55);
+  box-shadow: 0 32px 75px rgba(255, 58, 125, 0.25);
+}
+
+.player-card {
+  animation: floatUp 6s ease-in-out infinite;
+}
+
+@media (max-width: 900px) {
+  .game-board {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding: 30px 18px 50px;
+  }
+
+  .players-grid {
+    padding: 18px;
+  }
+}

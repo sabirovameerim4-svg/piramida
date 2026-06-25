@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pyramid Game</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="overlay"></div>
+
+    <div class="container">
+      <header class="game-header">
+        <div class="title">Игра в пирамиду</div>
+        <div class="subtitle">Выбирай участника и набирай голоса, как в драме</div>
+        <div class="game-status">
+          <span class="status-dot"></span>
+          Этап 1: тайное голосование
+        </div>
+      </header>
+
+      <div class="pyramid-scene">
+        <div class="pyramid-frame"></div>
+        <div class="pyramid-layer layer-top"></div>
+        <div class="pyramid-layer layer-middle"></div>
+        <div class="pyramid-layer layer-base"></div>
+        <div class="pyramid-banner">Пирамида</div>
+      </div>
+
+      <section class="game-board">
+        <div class="players-grid" id="playersGrid"></div>
+
+        <aside class="ranking-box">
+          <h2>Рейтинг</h2>
+          <ul id="rankingList"></ul>
+          <div class="rank-tip">Топ участник поднимается к вершине пирамиды.</div>
+        </aside>
+      </section>
+
+      <button class="reset-btn" onclick="resetVotes()">Сбросить игру</button>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
